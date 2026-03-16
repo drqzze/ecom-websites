@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Websites — Ecomm Websites</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.page-hero {
+  padding: 160px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero-content { position: relative; z-index: 2; max-width: 720px; }
+.page-hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.06;
+  margin-bottom: 20px;
+  animation: fadeUp 0.8s ease both;
+}
+.page-hero h1 .line-accent {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-hero p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 520px;
+  animation: fadeUp 0.8s 0.15s ease both;
+  margin-bottom: 36px;
+}
+.hero-actions { animation: fadeUp 0.8s 0.25s ease both; display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ── WHAT'S INCLUDED ── */
+.included { padding: 100px 0; position: relative; z-index: 2; }
+.included-header { margin-bottom: 60px; }
+.included-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 12px;
+}
+.included-header p { color: var(--muted); font-size: 0.98rem; max-width: 460px; }
+
+.included-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 768px) { .included-grid { grid-template-columns: 1fr; } }
+
+.inc-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 26px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: border-color 0.3s;
+}
+.inc-item:hover { border-color: rgba(0,229,255,0.18); }
+.inc-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: rgba(0,229,255,0.07);
+  border: 1px solid rgba(0,229,255,0.13);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.inc-item h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+.inc-item p { color: var(--muted); font-size: 0.87rem; line-height: 1.6; }
+
+/* ── PAGES BREAKDOWN ── */
+.pages-breakdown { padding: 100px 0; position: relative; z-index: 2; }
+.pages-breakdown h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 48px;
+}
+.pages-list { display: flex; flex-direction: column; gap: 2px; }
+.page-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: background 0.2s;
+}
+.page-row:first-child { border-radius: 16px 16px 0 0; }
+.page-row:last-child { border-radius: 0 0 16px 16px; }
+.page-row:hover { background: rgba(255,255,255,0.06); }
+.page-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 1px;
+  min-width: 36px;
+}
+.page-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  min-width: 160px;
+}
+.page-desc { color: var(--muted); font-size: 0.88rem; }
+
+/* ── PRICE CALLOUT ── */
+.price-callout {
+  background: linear-gradient(135deg, rgba(0,229,255,0.07), rgba(123,97,255,0.06));
+  border: 1px solid rgba(0,229,255,0.18);
+  border-radius: 24px;
+  padding: 60px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 120px;
+}
+.price-callout::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.price-big {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 1;
+  margin: 16px 0 12px;
+}
+.price-big sup { font-size: 2rem; vertical-align: super; letter-spacing: 0; }
+.price-callout p { color: var(--muted); font-size: 1rem; margin-bottom: 32px; }
+</style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<div class="grid-overlay"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/index.html" class="logo">Ecomm<span>.</span></a>
+    <ul>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/websites.html" class="active">Websites</a></li>
+      <li><a href="/pages/ai-assistant.html">AI Assistant</a></li>
+      <li><a href="/pages/pricing.html">Pricing</a></li>
+      <li><a href="/pages/contact.html" class="nav-cta">Get Started</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="section-label">Custom Websites</div>
+      <h1>A website your<br>customers will<br><span class="line-accent">actually trust.</span></h1>
+      <p>5-page custom site built with clean HTML — fast, mobile-first, SEO-ready, and delivered in under a week. No templates. No WordPress. No bloat.</p>
+      <div class="hero-actions">
+        <a href="/pages/contact.html" class="btn-primary">Get Started — $899</a>
+        <a href="/pages/pricing.html" class="btn-ghost">Compare Plans</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+<!-- WHAT'S INCLUDED -->
+<section class="included">
+  <div class="container">
+    <div class="included-header">
+      <div class="section-label">What's Included</div>
+      <h2>Everything you need.<br>Nothing you don't.</h2>
+      <p>Every website package includes all of this — no hidden add-ons, no surprise fees.</p>
+    </div>
+    <div class="included-grid">
+      <div class="inc-item fade-in">
+        <div class="inc-icon">📄</div>
+        <div>
+          <h4>5 Custom Pages</h4>
+          <p>Home, About, Services, Gallery or Portfolio, and Contact — all fully designed and written to match your brand.</p>
+        </div>
+      </div>
+      <div class="inc-item fade-in">
+        <div class="inc-icon">📱</div>
+        <div>
+          <h4>Mobile-First Design</h4>
+          <p>Looks perfect on phones, tablets, and desktops. Tested on all major screen sizes before delivery.</p>
+        </div>
+      </div>
+      <div class="inc-item fade-in">
+        <div class="inc-icon">⚡</div>
+        <div>
+          <h4>Blazing Fast Load Speed</h4>
+          <p>Static HTML means no databases, no plugins slowing you down. Most pages load in under a second.</p>
+        </div>
+      </div>
+      <div class="inc-item fade-in">
+        <div class="inc-icon">📬</div>
+        <div>
+          <h4>Working Contact Form</h4>
+          <p>Form submissions go straight to your email inbox. No backend required — powered by Formspree.</p>
+        </div>
+      </div>
+      <div class="inc-item fade-in">
+        <div class="inc-icon">🔍</div>
+        <div>
+          <h4>Basic SEO Setup</h4>
+          <p>Page titles, meta descriptions, and structured headings so Google can find and rank your site.</p>
+        </div>
+      </div>
+      <div class="inc-item fade-in">
+        <div class="inc-icon">🚀</div>
+        <div>
+          <h4>Vercel Deployment</h4>
+          <p>We push your site live on Vercel and connect your custom domain. 99.9% uptime, globally distributed CDN.</p>
+        </div>
+      </div>
+      <div class="inc-item fade-in">
+        <div class="inc-icon">🎨</div>
+        <div>
+          <h4>Custom Branding</h4>
+          <p>Your colors, your fonts, your logo. We design around your brand — not a template someone else is already using.</p>
+        </div>
+      </div>
+      <div class="inc-item fade-in">
+        <div class="inc-icon">🔄</div>
+        <div>
+          <h4>2 Revision Rounds</h4>
+          <p>We build it, you review it, we fix it. Two full rounds of revisions included before final delivery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+<!-- PAGES BREAKDOWN -->
+<section class="pages-breakdown">
+  <div class="container">
+    <div class="section-label">The 5 Pages</div>
+    <h2>Every page has a job.</h2>
+    <div class="pages-list">
+      <div class="page-row fade-in">
+        <span class="page-num">01</span>
+        <span class="page-name">Home</span>
+        <span class="page-desc">First impression, hero section, service overview, and a clear call to action above the fold.</span>
+      </div>
+      <div class="page-row fade-in">
+        <span class="page-num">02</span>
+        <span class="page-name">About</span>
+        <span class="page-desc">Your story, your team, your values. Builds trust and shows visitors who they're hiring.</span>
+      </div>
+      <div class="page-row fade-in">
+        <span class="page-num">03</span>
+        <span class="page-name">Services</span>
+        <span class="page-desc">Clear breakdown of what you offer, how it works, and why you're the right choice.</span>
+      </div>
+      <div class="page-row fade-in">
+        <span class="page-num">04</span>
+        <span class="page-name">Gallery / Portfolio</span>
+        <span class="page-desc">Photos of your work. Social proof that shows real results for real customers.</span>
+      </div>
+      <div class="page-row fade-in">
+        <span class="page-num">05</span>
+        <span class="page-name">Contact</span>
+        <span class="page-desc">Phone, email, business hours, map embed, and a working contact form — everything they need to reach you.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE CALLOUT -->
+<div class="container">
+  <div class="price-callout fade-in">
+    <div class="section-label">Simple Pricing</div>
+    <div class="price-big"><sup>$</sup>899</div>
+    <p>One-time payment. Includes everything above. Site delivered in 5 business days or less.</p>
+    <a href="/pages/contact.html" class="btn-primary" style="font-size:1rem;padding:16px 36px;">Start Your Website →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <p>© 2025 Ecomm Websites. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/pages/ai-assistant.html">AI Assistant</a></li>
+        <li><a href="/pages/pricing.html">Pricing</a></li>
+        <li><a href="/pages/contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>
